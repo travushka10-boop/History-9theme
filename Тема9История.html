@@ -1,0 +1,385 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Капитал для молодой республики</title>
+<meta name="claude:search" content="Интерактивная страница по истории Казахстана: почему в первой половине 1990-х годов страна начала привлекать иностранные инвестиции. Карточки причин, лента событий 1990–1995, график инвестиций и инфляции, конструктор ответа и тест. Учебный материал, похожий на интерактивный конспект.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: одна колонка ~980px; «паспорт» сверху, затем причины → лента → цифры → конструктор → тест */
+:root{
+  --bg:#F2F6F7; --surface:#FFFFFF; --ink:#10242B; --muted:#56707A; --line:#D3E0E4;
+  --sky:#0092AE; --sky-soft:#DDF0F4; --gold:#C98A00; --gold-soft:#FFF1CC; --bad:#B3402F; --good:#1F7A4C;
+  --f-display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B171B; --surface:#12232A; --ink:#E4EFF2; --muted:#93AAB2; --line:#23404A;
+  --sky:#38C3DD; --sky-soft:#123842; --gold:#F2C14E; --gold-soft:#3A3011; --bad:#EE7B67; --good:#5BCB8E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B171B; --surface:#12232A; --ink:#E4EFF2; --muted:#93AAB2; --line:#23404A;
+  --sky:#38C3DD; --sky-soft:#123842; --gold:#F2C14E; --gold-soft:#3A3011; --bad:#EE7B67; --good:#5BCB8E; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:72px;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.35rem,3vw,1.9rem);font-weight:700}
+h3{font-size:1.02rem;font-weight:500}
+p{margin:0}
+.eyebrow{font:500 .75rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+.lead{font-size:1.12rem;max-width:62ch;color:var(--ink)}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:20px}
+.sec-head{display:flex;flex-direction:column;gap:10px;max-width:65ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:end}
+.hero > *{min-width:0}
+.hero-text{display:flex;flex-direction:column;gap:18px}
+.q{border-left:3px solid var(--gold);padding:4px 0 4px 16px;font-style:italic;color:var(--muted);max-width:60ch}
+.passport{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;font-family:var(--f-mono);font-size:.86rem}
+.passport .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.passport .row:last-child{border-bottom:0;padding-bottom:0}
+.passport b{font-weight:500;color:var(--sky);font-variant-numeric:tabular-nums;text-align:right}
+.passport .cap{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sun{width:44px;height:44px}
+
+/* thesis strip */
+.thesis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.thesis div{background:var(--sky-soft);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.thesis strong{font-family:var(--f-display);font-weight:500;font-size:.95rem}
+
+/* causes */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.causes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cause{background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:left;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .2s}
+.cause:hover{border-color:var(--sky)}
+.cause .tag{font:500 .7rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.cause .more{display:none;color:var(--muted);font-size:.95rem}
+.cause[aria-expanded="true"]{border-color:var(--sky)}
+.cause[aria-expanded="true"] .more{display:block}
+.cause .hint{font-size:.8rem;color:var(--sky)}
+.t-in{color:var(--bad)} .t-res{color:var(--gold)} .t-pol{color:var(--sky)} .t-ext{color:var(--good)}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px}
+.tl-list{display:flex;flex-direction:column;gap:2px;max-height:460px;overflow:auto;padding-right:4px}
+.tl-item{display:flex;gap:12px;align-items:baseline;background:none;border:0;border-left:2px solid var(--line);text-align:left;padding:8px 10px}
+.tl-item .d{font:500 .78rem var(--f-mono);color:var(--muted);min-width:64px;font-variant-numeric:tabular-nums}
+.tl-item[aria-selected="true"]{border-left-color:var(--gold);background:var(--gold-soft)}
+.tl-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.tl-card .big{font-family:var(--f-display);font-size:2.2rem;color:var(--gold);font-weight:700}
+.tl-card .why{background:var(--sky-soft);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.tl-nav{display:flex;gap:8px;margin-top:auto}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px}
+.btn.primary{background:var(--sky);border-color:var(--sky);color:var(--bg);font-weight:600}
+
+/* chart */
+.chart-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.chart-scroll{overflow-x:auto}
+svg text{fill:var(--muted);font-family:var(--f-mono);font-size:11px}
+.note{font-size:.82rem;color:var(--muted)}
+
+/* builder */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.builder > *{min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--sky)}
+.opt.wrong{border-color:var(--bad)}
+.opt .warn{display:block;color:var(--bad);font-size:.85rem}
+.answer{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.answer p{font-size:.97rem}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+
+/* quiz */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.qopts{display:flex;flex-direction:column;gap:8px}
+.qopt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px}
+.qopt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--bg))}
+.qopt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.qfb{font-size:.95rem}
+.prog{font:500 .8rem var(--f-mono);color:var(--muted)}
+
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:6px}
+footer a{color:var(--sky)}
+
+@media (max-width:760px){
+  .hero,.builder,.tl{grid-template-columns:1fr}
+  .thesis,.causes{grid-template-columns:1fr}
+  .tl-list{max-height:220px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">История Казахстана · 1991–1995</span>
+    <h1>Почему Казахстану понадобился иностранный капитал</h1>
+    <p class="q">Чем был вызван процесс привлечения иностранных инвестиций в казахстанскую экономику в первой половине 1990-х гг.?</p>
+    <p class="lead">Коротко: распад СССР оставил республику с богатыми недрами, но без денег, технологий и прежних связей. Свои сбережения съела гиперинфляция, а переход к рынку требовал капитала, которого внутри страны не было. Иностранные инвесторы оказались самым быстрым источником всего этого сразу.</p>
+  </div>
+  <aside class="passport" aria-label="Казахстан в 1992 году: ключевые цифры">
+    <svg class="sun" viewBox="0 0 44 44" aria-hidden="true"><g fill="var(--gold)"><circle cx="22" cy="22" r="8"/><g id="r"><rect x="21" y="2" width="2" height="8" rx="1"/></g></g><g fill="var(--gold)"><use href="#r" transform="rotate(30 22 22)"/><use href="#r" transform="rotate(60 22 22)"/><use href="#r" transform="rotate(90 22 22)"/><use href="#r" transform="rotate(120 22 22)"/><use href="#r" transform="rotate(150 22 22)"/><use href="#r" transform="rotate(180 22 22)"/><use href="#r" transform="rotate(210 22 22)"/><use href="#r" transform="rotate(240 22 22)"/><use href="#r" transform="rotate(270 22 22)"/><use href="#r" transform="rotate(300 22 22)"/><use href="#r" transform="rotate(330 22 22)"/></g></svg>
+    <span class="cap">Стартовые условия</span>
+    <div class="row"><span>Независимость</span><b>16.12.1991</b></div>
+    <div class="row"><span>Инфляция 1992 г.</span><b>≈ 3000 %</b></div>
+    <div class="row"><span>ВВП 1995 к 1990</span><b>≈ −40 %</b></div>
+    <div class="row"><span>Своя валюта</span><b>с 15.11.1993</b></div>
+    <div class="row"><span>Тенгиз, запасы нефти</span><b>~ 3 млрд т</b></div>
+  </aside>
+</header>
+
+<div class="thesis" aria-label="Три группы причин">
+  <div><strong>Вынуждало</strong><span class="muted">Кризис: развал хозсвязей, спад производства, гиперинфляция, нехватка денег.</span></div>
+  <div><strong>Позволяло</strong><span class="muted">Нефть, газ, металлы и уголь, ради которых крупные компании были готовы рисковать.</span></div>
+  <div><strong>Направляло</strong><span class="muted">Курс на рынок, приватизация, новые законы и выход на мировые рынки капитала.</span></div>
+</div>
+
+<section id="causes">
+  <div class="sec-head">
+    <span class="eyebrow">Причины</span>
+    <h2>Восемь причин, разложенных по группам</h2>
+    <p class="muted">Нажмите на карточку, чтобы раскрыть пояснение и пример. Фильтр сверху оставляет одну группу.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Фильтр по группе">
+    <button class="chip" data-f="all" aria-pressed="true">Все</button>
+    <button class="chip" data-f="in" aria-pressed="false">Внутренний кризис</button>
+    <button class="chip" data-f="res" aria-pressed="false">Ресурсы</button>
+    <button class="chip" data-f="pol" aria-pressed="false">Политика государства</button>
+    <button class="chip" data-f="ext" aria-pressed="false">Внешние условия</button>
+  </div>
+  <div class="causes" id="causeGrid"></div>
+</section>
+
+<section id="timeline">
+  <div class="sec-head">
+    <span class="eyebrow">Хронология</span>
+    <h2>Как открывались двери для инвесторов</h2>
+    <p class="muted">Выберите событие в списке или листайте стрелками клавиатуры.</p>
+  </div>
+  <div class="tl">
+    <div class="tl-list" role="tablist" aria-label="События 1990–1995" id="tlList"></div>
+    <div class="tl-card" role="tabpanel" id="tlCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="sec-head">
+    <span class="eyebrow">Цифры</span>
+    <h2>Кризис и приток капитала на одном графике</h2>
+    <p class="muted">Переключайте показатель. Скачок 1993 года почти целиком дал контракт по Тенгизу.</p>
+  </div>
+  <div class="chart-box">
+    <div class="filters" role="group" aria-label="Показатель">
+      <button class="chip" data-m="fdi" aria-pressed="true">Прямые иностранные инвестиции</button>
+      <button class="chip" data-m="inf" aria-pressed="false">Инфляция</button>
+      <button class="chip" data-m="gdp" aria-pressed="false">Изменение ВВП</button>
+    </div>
+    <div class="chart-scroll"><svg id="chart" viewBox="0 0 640 300" width="100%" style="min-width:420px" role="img" aria-label="График"></svg></div>
+    <p class="note" id="chartNote"></p>
+  </div>
+</section>
+
+<section id="builder">
+  <div class="sec-head">
+    <span class="eyebrow">Для ответа на уроке</span>
+    <h2>Соберите ответ сами</h2>
+    <p class="muted">Отметьте причины, которые считаете верными. Справа сложится связный ответ. Среди вариантов есть ловушки.</p>
+  </div>
+  <div class="builder">
+    <div class="opts" id="opts"></div>
+    <div class="answer">
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <span class="prog" id="score">Отмечено верных: 0 из 6</span>
+      <div id="answerText" style="display:flex;flex-direction:column;gap:10px"></div>
+      <button class="btn" id="copyBtn" type="button">Скопировать ответ</button>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="sec-head">
+    <span class="eyebrow">Проверка</span>
+    <h2>Тест из шести вопросов</h2>
+  </div>
+  <div class="quiz" id="quizBox"></div>
+</section>
+
+<footer>
+  <span>Цифры по инфляции, ВВП и инвестициям даны округлённо: разные источники (Нацбанк РК, ЮНКТАД, Всемирный банк) расходятся в деталях.</span>
+  <span>Источники: <a href="https://zakon.uchet.kz/rus/docs/Z940009000_" target="_blank" rel="noopener">Закон РК «Об иностранных инвестициях» от 27.12.1994</a> · <a href="https://www.gao.gov/assets/ggd-94-74.pdf" target="_blank" rel="noopener">GAO, Kazakhstan oil report, 1994</a> · <a href="https://archives.kdischool.ac.kr/bitstream/11125/30037/1/Foreign%20direct%20investment%20in%20Kazakhstan.pdf" target="_blank" rel="noopener">KDI School: Foreign direct investment in Kazakhstan</a> · <a href="https://www.wikipedia.org/wiki/Economy_of_Kazakhstan" target="_blank" rel="noopener">Economy of Kazakhstan</a></span>
+</footer>
+</div>
+
+<script>
+const CAUSES=[
+ {g:"in",t:"Внутренний кризис",h:"Разрыв хозяйственных связей СССР",s:"Предприятия остались без поставщиков и покупателей.",m:"Экономика Казахской ССР была встроена в союзный комплекс: сырьё уходило в Россию и другие республики, а оборудование и готовые товары шли обратно. После распада СССР цепочки рухнули, заводы встали. Найти новых партнёров и рынки помогали иностранные компании."},
+ {g:"in",t:"Внутренний кризис",h:"Спад производства и гиперинфляция",s:"Цены выросли в тысячи раз, сбережения обесценились.",m:"После либерализации цен в январе 1992 года инфляция достигла около 3000 % в год. ВВП к 1995 году упал примерно на 40 % от уровня 1990-го. Внутренних накоплений для вложений в экономику не осталось."},
+ {g:"in",t:"Внутренний кризис",h:"Нехватка собственного капитала",s:"У государства и населения не было денег на модернизацию.",m:"Бюджет был в дефиците, банковская система только создавалась. Чтобы запустить крупные проекты, например освоение месторождений, требовались миллиарды долларов, которых в стране не было."},
+ {g:"in",t:"Внутренний кризис",h:"Устаревшие технологии и управление",s:"Нужны были оборудование, ноу-хау и менеджмент.",m:"Многие предприятия работали на изношенных фондах. Иностранный инвестор приносил не только деньги, но и технологии, опыт управления и выход на мировые рынки сбыта."},
+ {g:"res",t:"Ресурсы",h:"Богатые запасы нефти, газа и металлов",s:"Тенгиз, Карачаганак, медь, хром, уран, уголь.",m:"Казахстан обладал ресурсами мирового значения. Но сложные месторождения вроде Тенгиза (нефть с высоким содержанием сероводорода) нельзя было освоить без западных технологий. Это делало страну привлекательной для транснациональных корпораций."},
+ {g:"pol",t:"Политика государства",h:"Курс на рыночную экономику",s:"Стратегия 1992 года сделала ставку на иностранный капитал.",m:"В мае 1992 года вышла «Стратегия становления и развития Казахстана как суверенного государства». Привлечение иностранных инвестиций в ней названо одним из главных путей выхода из кризиса и перехода к рынку."},
+ {g:"pol",t:"Политика государства",h:"Приватизация и новые законы",s:"Госсобственность открыли для частных и зарубежных владельцев.",m:"Законы о разгосударствлении и приватизации (1991), национальная программа приватизации на 1993–1995 годы, закон «Об иностранных инвестициях» (1994) дали иностранцам гарантии: защиту от национализации, право вывозить прибыль, налоговые льготы."},
+ {g:"ext",t:"Внешние условия",h:"Интерес Запада и международных организаций",s:"МВФ, Всемирный банк, ЕБРР и крупные ТНК пришли в регион.",m:"В 1992 году Казахстан вступил в МВФ и Всемирный банк, подписал договор о поощрении инвестиций с США. Для мировых нефтяных компаний Каспийский регион стал новой стратегической зоной, а для Казахстана сотрудничество с ними укрепляло международные позиции и независимость."}
+];
+const TAG={in:"t-in",res:"t-res",pol:"t-pol",ext:"t-ext"};
+const grid=document.getElementById("causeGrid");
+CAUSES.forEach((c,i)=>{
+  const b=document.createElement("button");
+  b.className="cause";b.type="button";b.dataset.g=c.g;b.setAttribute("aria-expanded","false");
+  b.innerHTML=`<span class="tag ${TAG[c.g]}">${c.t}</span><h3>${c.h}</h3><span class="muted">${c.s}</span><span class="more">${c.m}</span><span class="hint">Подробнее</span>`;
+  b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!o));b.querySelector(".hint").textContent=o?"Подробнее":"Свернуть";});
+  grid.appendChild(b);
+});
+document.querySelectorAll("[data-f]").forEach(ch=>ch.addEventListener("click",()=>{
+  document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed","false"));
+  ch.setAttribute("aria-pressed","true");
+  grid.querySelectorAll(".cause").forEach(c=>c.hidden=!(ch.dataset.f==="all"||c.dataset.g===ch.dataset.f));
+}));
+
+const EV=[
+ {d:"12.1990",y:"1990",h:"Закон КазССР «Об иностранных инвестициях»",t:"Ещё в составе СССР республика приняла первый закон о защите иностранных вложений и разрешила создавать совместные предприятия.",w:"Заложил правовую основу задолго до независимости."},
+ {d:"06.1991",y:"1991",h:"Закон о разгосударствлении и приватизации",t:"Начался перевод государственной собственности в частные руки.",w:"Появились объекты, в которые могли вложиться иностранцы."},
+ {d:"16.12.1991",y:"1991",h:"Провозглашение независимости",t:"Казахстан стал суверенным государством и сам определял экономическую политику.",w:"Вместе с независимостью пришёл и обрыв союзных связей и дотаций."},
+ {d:"01.1992",y:"1992",h:"Либерализация цен",t:"Вслед за Россией отпущены цены. Начинается гиперинфляция.",w:"Внутренние сбережения обесцениваются, нужен внешний капитал."},
+ {d:"05.1992",y:"1992",h:"Стратегия становления Казахстана",t:"Президент Н. Назарбаев публикует стратегию, где ставка сделана на рынок и открытость для иностранного капитала.",w:"Привлечение инвестиций становится государственной политикой."},
+ {d:"05.1992",y:"1992",h:"Договор с США о поощрении инвестиций",t:"Подписан двусторонний договор о взаимной защите капиталовложений (вступил в силу в 1994 году).",w:"Американские компании получили гарантии."},
+ {d:"07.1992",y:"1992",h:"Вступление в МВФ и Всемирный банк",t:"Казахстан стал членом ведущих международных финансовых организаций, позднее и ЕБРР.",w:"Доступ к кредитам и сигнал надёжности для инвесторов."},
+ {d:"1992",y:"1992",h:"Создан Каспийский трубопроводный консорциум",t:"Соглашение с Оманом о строительстве нефтепровода к Чёрному морю.",w:"Без трубы нефть не продать, а без нефти не привлечь инвесторов."},
+ {d:"04.1993",y:"1993",h:"СП «Тенгизшевройл»",t:"Казахстан и Chevron создали совместное предприятие на 40 лет. Планируемые вложения около $20 млрд.",w:"Крупнейшая сделка в СНГ того времени, главный сигнал для мирового бизнеса."},
+ {d:"03.1993",y:"1993",h:"Программа приватизации 1993–1995",t:"Массовая приватизация через инвестиционные купоны, продажа крупных предприятий по индивидуальным проектам.",w:"Иностранцы получили доступ к управлению крупными заводами."},
+ {d:"15.11.1993",y:"1993",h:"Введение тенге",t:"Казахстан вышел из рублёвой зоны и ввёл национальную валюту.",w:"Своя денежная политика и путь к финансовой стабилизации."},
+ {d:"27.12.1994",y:"1994",h:"Закон РК «Об иностранных инвестициях»",t:"Гарантии от национализации, свободный перевод прибыли за рубеж, стабильность условий контракта на 10 лет.",w:"Ключевая правовая гарантия для инвесторов."},
+ {d:"1995",y:"1995",h:"Указы о налогах и о нефти, новая Конституция",t:"Налоговый кодекс, указ «О нефти», Конституция 30 августа 1995 года закрепили частную собственность.",w:"Начинается стабилизация: инфляция падает до ~60 %."}
+];
+const tlList=document.getElementById("tlList"),tlCard=document.getElementById("tlCard");
+let cur=0;
+EV.forEach((e,i)=>{
+  const b=document.createElement("button");
+  b.className="tl-item";b.type="button";b.setAttribute("role","tab");b.id="ev"+i;
+  b.innerHTML=`<span class="d">${e.d}</span><span>${e.h}</span>`;
+  b.addEventListener("click",()=>showEv(i));
+  b.addEventListener("keydown",k=>{if(k.key==="ArrowDown"||k.key==="ArrowRight"){k.preventDefault();showEv(Math.min(EV.length-1,cur+1),true)}if(k.key==="ArrowUp"||k.key==="ArrowLeft"){k.preventDefault();showEv(Math.max(0,cur-1),true)}});
+  tlList.appendChild(b);
+});
+function showEv(i,focus){
+  cur=i;const e=EV[i];
+  tlList.querySelectorAll(".tl-item").forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
+  const btn=tlList.children[i];btn.scrollIntoView({block:"nearest"});if(focus)btn.focus();
+  tlCard.innerHTML=`<span class="big">${e.y}</span><span class="eyebrow">${e.d}</span><h3 style="font-size:1.25rem">${e.h}</h3><p>${e.t}</p><p class="why"><b>Почему это важно:</b> ${e.w}</p>
+  <div class="tl-nav"><button class="btn" type="button" ${i===0?"disabled":""} id="prevEv">← Назад</button><button class="btn primary" type="button" ${i===EV.length-1?"disabled":""} id="nextEv">Дальше →</button></div>`;
+  document.getElementById("prevEv").onclick=()=>showEv(cur-1);
+  document.getElementById("nextEv").onclick=()=>showEv(cur+1);
+}
+showEv(0);
+
+const YEARS=["1992","1993","1994","1995"];
+const MET={
+ fdi:{v:[100,1271,660,964],unit:"млн $",note:"Прямые иностранные инвестиции, млн долларов США, оценка ЮНКТАД. Пик 1993 года связан с подписанием контракта «Тенгизшевройл»."},
+ inf:{v:[2960,2170,1160,60],unit:"%",note:"Инфляция, декабрь к декабрю, %, округлённо. Реальное снижение началось только в 1995 году."},
+ gdp:{v:[-5.3,-9.2,-12.6,-8.2],unit:"%",note:"Изменение реального ВВП к предыдущему году, %, оценка Всемирного банка. Спад шёл все четыре года подряд."}
+};
+const svg=document.getElementById("chart"),note=document.getElementById("chartNote");
+function draw(k){
+  const d=MET[k],W=640,H=300,L=70,R=20,T=20,B=40,ih=H-T-B,iw=W-L-R;
+  const neg=d.v.some(x=>x<0);
+  const max=neg?0:Math.max(...d.v),min=neg?Math.min(...d.v):0;
+  const nice=n=>{const p=Math.pow(10,Math.floor(Math.log10(Math.abs(n)))),m=Math.abs(n)/p;return Math.sign(n)*(m<=2?2:m<=5?5:10)*p};
+  const top=neg?0:nice(max),bot=neg?nice(min):0;
+  const y=v=>T+(top-v)/(top-bot)*ih;
+  const step=iw/d.v.length,bw=step*0.5;
+  const col=k==="fdi"?"var(--sky)":k==="inf"?"var(--bad)":"var(--gold)";
+  let s="";
+  for(let i=0;i<=4;i++){const v=top-(top-bot)*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${(+v.toFixed(1)).toLocaleString("ru-RU")}</text>`}
+  d.v.forEach((v,i)=>{
+    const x=L+step*i+(step-bw)/2,y0=y(0),y1=y(v);
+    const hi=k==="fdi"&&i===1;
+    s+=`<rect x="${x}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" rx="4" fill="${col}" opacity="${hi||k!=="fdi"?1:.7}"><title>${YEARS[i]}: ${v} ${d.unit}</title></rect>`;
+    s+=`<text x="${x+bw/2}" y="${v<0?y1+16:y1-6}" text-anchor="middle" style="fill:var(--ink);font-weight:500">${v.toLocaleString("ru-RU")}${d.unit==="%"?" %":""}</text>`;
+    s+=`<text x="${x+bw/2}" y="${H-14}" text-anchor="middle">${YEARS[i]}</text>`;
+  });
+  s+=`<text x="${L}" y="12">${d.unit}</text>`;
+  svg.innerHTML=s;note.textContent=d.note;
+}
+document.querySelectorAll("[data-m]").forEach(ch=>ch.addEventListener("click",()=>{
+  document.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed","false"));
+  ch.setAttribute("aria-pressed","true");draw(ch.dataset.m);
+}));
+draw("fdi");
+
+const OPTS=[
+ {ok:true,l:"Распад СССР и разрыв хозяйственных связей",p:"Распад СССР в 1991 году разорвал хозяйственные связи, на которых держалась экономика республики: предприятия лишились поставщиков, рынков сбыта и союзных дотаций."},
+ {ok:true,l:"Глубокий экономический кризис и гиперинфляция",p:"Начался глубокий кризис: производство сокращалось, инфляция в 1992–1994 годах измерялась тысячами процентов, сбережения населения и предприятий обесценились."},
+ {ok:true,l:"Нехватка собственных финансовых ресурсов",p:"В результате у государства не хватало собственных средств для восстановления и развития экономики."},
+ {ok:true,l:"Потребность в современных технологиях и опыте управления",p:"Промышленность нуждалась в обновлении оборудования, современных технологиях и опыте рыночного управления, которые могли дать иностранные компании."},
+ {ok:true,l:"Богатые природные ресурсы, требующие крупных вложений",p:"При этом Казахстан обладал огромными запасами нефти, газа и металлов, освоение которых, например Тенгизского месторождения, требовало миллиардных вложений."},
+ {ok:true,l:"Курс на рынок: приватизация и законы о гарантиях инвесторам",p:"Государство взяло курс на рыночную экономику: проводилась приватизация, были приняты законы об иностранных инвестициях (1990, 1994), Казахстан вступил в МВФ и Всемирный банк. Иностранный капитал рассматривался как главный способ выйти из кризиса."},
+ {ok:false,l:"Избыток собственных денег в банках",w:"Наоборот: денег не хватало, а сбережения съела инфляция."},
+ {ok:false,l:"Требование СССР открыть экономику для Запада",w:"СССР распался в 1991 году. Решения принимал уже независимый Казахстан."},
+ {ok:false,l:"Стабильная валюта и низкая инфляция",w:"Тенге введён только в ноябре 1993 года, инфляция оставалась огромной до 1995-го."}
+];
+const optsEl=document.getElementById("opts"),ansEl=document.getElementById("answerText");
+OPTS.forEach((o,i)=>{
+  const lab=document.createElement("label");lab.className="opt";lab.htmlFor="o"+i;
+  lab.innerHTML=`<input type="checkbox" id="o${i}"><span>${o.l}${o.ok?"":`<span class="warn" hidden>${o.w}</span>`}</span>`;
+  optsEl.appendChild(lab);
+});
+optsEl.addEventListener("change",build);
+function build(){
+  const parts=[],okN=OPTS.filter(o=>o.ok).length;let good=0;
+  OPTS.forEach((o,i)=>{
+    const c=document.getElementById("o"+i).checked,lab=optsEl.children[i];
+    if(!o.ok){lab.classList.toggle("wrong",c);lab.querySelector(".warn").hidden=!c}
+    if(c&&o.ok){good++;parts.push(o.p)}
+  });
+  document.getElementById("meter").style.width=(good/okN*100)+"%";
+  document.getElementById("score").textContent=`Отмечено верных: ${good} из ${okN}`;
+  if(!parts.length){ansEl.innerHTML=`<p class="muted">Отметьте хотя бы одну причину слева, и здесь появится текст ответа.</p>`;return}
+  let html=`<p>Привлечение иностранных инвестиций в экономику Казахстана в первой половине 1990-х годов было вызвано рядом причин.</p>`+parts.map(p=>`<p>${p}</p>`).join("");
+  if(good===okN)html+=`<p>Таким образом, иностранные инвестиции стали для молодого государства источником капитала, технологий и выхода на мировые рынки, необходимым для преодоления кризиса и перехода к рыночной экономике.</p>`;
+  ansEl.innerHTML=html;
+}
+build();
+document.getElementById("copyBtn").addEventListener("click",async e=>{
+  const txt=[...ansEl.querySelectorAll("p")].map(p=>p.textContent).join("\n\n");
+  try{await navigator.clipboard.writeText(txt);e.target.textContent="Скопировано"}
+  catch{const r=document.createRange();r.selectNodeContents(ansEl);const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent="Текст выделен, нажмите Ctrl+C"}
+  setTimeout(()=>e.target.textContent="Скопировать ответ",2200);
+});
+
+const Q=[
+ {q:"Какое событие 1991 года стало отправной точкой для поиска иностранного капитала?",o:["Распад СССР и обретение независимости","Вступление в ВТО","Введение тенге","Принятие Конституции"],a:0,e:"После распада СССР рухнули союзные хозяйственные связи и дотации, и республике пришлось искать новые источники средств."},
+ {q:"С какой компанией в 1993 году было создано СП «Тенгизшевройл»?",o:["British Petroleum","Chevron","Shell","Лукойл"],a:1,e:"В апреле 1993 года Казахстан и Chevron подписали соглашение на 40 лет с планируемыми вложениями около $20 млрд."},
+ {q:"Почему внутренних сбережений не хватало для инвестиций?",o:["Их вывезли в Россию","Их запретили тратить законом","Их обесценила гиперинфляция","Население их не накапливало"],a:2,e:"В 1992–1994 годах инфляция исчислялась тысячами процентов, и накопления потеряли ценность."},
+ {q:"Когда был принят Закон РК «Об иностранных инвестициях»?",o:["27 декабря 1994 года","16 декабря 1991 года","15 ноября 1993 года","30 августа 1995 года"],a:0,e:"Закон от 27 декабря 1994 года дал гарантии от национализации и право вывоза прибыли."},
+ {q:"Что, помимо денег, Казахстан рассчитывал получить от иностранных инвесторов?",o:["Военную защиту","Технологии и опыт управления","Право на союзные кредиты","Отмену таможенных пошлин"],a:1,e:"Устаревшие фонды и отсутствие рыночного опыта делали ноу-хау и менеджмент не менее важными, чем капитал."},
+ {q:"Какой документ 1992 года сделал привлечение инвестиций частью государственного курса?",o:["Послание «Казахстан-2030»","Стратегия становления и развития Казахстана как суверенного государства","Закон о тенге","Договор о КТК"],a:1,e:"«Стратегия становления…» (май 1992) провозгласила курс на рынок и открытость иностранному капиталу. «Казахстан-2030» появился только в 1997 году."}
+];
+const qb=document.getElementById("quizBox");let qi=0,sc=0;
+function renderQ(){
+  if(qi>=Q.length){qb.innerHTML=`<span class="prog">Готово</span><h3 style="font-size:1.4rem">Результат: ${sc} из ${Q.length}</h3><p class="muted">${sc===Q.length?"Отлично, тема усвоена.":sc>=4?"Хороший результат. Пересмотрите хронологию, чтобы закрепить даты.":"Стоит ещё раз пройтись по карточкам причин и хронологии."}</p><button class="btn primary" type="button" id="again">Пройти заново</button>`;
+    document.getElementById("again").onclick=()=>{qi=0;sc=0;renderQ()};return}
+  const x=Q[qi];
+  qb.innerHTML=`<span class="prog">Вопрос ${qi+1} из ${Q.length} · верно: ${sc}</span><h3 style="font-size:1.15rem">${x.q}</h3><div class="qopts">${x.o.map((o,i)=>`<button class="qopt" type="button" data-i="${i}">${o}</button>`).join("")}</div><p class="qfb" id="qfb" hidden></p><button class="btn primary" type="button" id="nextQ" hidden>${qi===Q.length-1?"Показать результат":"Следующий вопрос"}</button>`;
+  qb.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;qb.querySelectorAll(".qopt").forEach(z=>z.disabled=true);
+    qb.querySelectorAll(".qopt")[x.a].classList.add("ok");
+    if(i===x.a)sc++;else b.classList.add("no");
+    const fb=document.getElementById("qfb");fb.hidden=false;fb.innerHTML=`<b style="color:${i===x.a?"var(--good)":"var(--bad)"}">${i===x.a?"Верно.":"Не совсем."}</b> ${x.e}`;
+    const n=document.getElementById("nextQ");n.hidden=false;n.focus();n.onclick=()=>{qi++;renderQ()};
+  });
+}
+renderQ();
+</script>
+
+</body></html>
